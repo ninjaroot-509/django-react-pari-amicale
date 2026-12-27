@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.urls import path, include
-from django.conf.urls import url
+from django.urls import re_path
 from bet.views import index, view_404
 from bet.api import RegisterAPI, LoginAPI, UserAPI
 from knox import views as knox_views
@@ -15,7 +15,7 @@ urlpatterns = [
     path('api/auth/user', UserAPI.as_view()),
     path('api/', include('bet.urls')),
     path('', index, name="index"),
-    url(r'^.*/$', view_404)
+    re_path(r'^.*/$', view_404)
 ] + static(settings.STATIC_URL,
                            document_root=settings.STATIC_ROOT) 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
